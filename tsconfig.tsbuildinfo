@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/http.ts","./src/api/index.ts","./src/api/types.ts","./src/components/crudtable.tsx","./src/pages/paperpage.tsx","./src/pages/paperquestionrelpage.tsx","./src/pages/paperregionrelpage.tsx","./src/pages/questionpage.tsx","./src/pages/regionpage.tsx"],"version":"5.9.3"}

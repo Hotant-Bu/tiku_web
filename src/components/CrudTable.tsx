@@ -105,13 +105,11 @@ export default function CrudTable<T extends { id: number }>({
   // ===== 弹窗操作 =====
   const openCreate = () => {
     setEditing(null);
-    form.resetFields();
     setModalOpen(true);
   };
 
   const openEdit = (row: T) => {
     setEditing(row);
-    form.setFieldsValue(toFormValues ? toFormValues(row) : row);
     setModalOpen(true);
   };
 
@@ -211,9 +209,24 @@ export default function CrudTable<T extends { id: number }>({
         confirmLoading={saving}
         onOk={handleSubmit}
         onCancel={() => setModalOpen(false)}
-        destroyOnClose
+        destroyOnHidden
       >
-        <Form form={form} layout="vertical" preserve={false}>
+        {/**
+          * 编辑回填采用 initialValues（初始值）而非 setFieldsValue：
+          * initialValues 在 Form.Item 首次挂载注册时生效，不受调用时机影响；
+          * 配合 Modal 的 destroyOnHidden，每次打开弹窗表单都会整体重建，
+          * 因此每次打开都会用当前行数据重新初始化。
+          * 注意：initialValues 只在“挂载”那一刻读取，之后的变化不会生效，
+          *       本场景（打开时回填）刚好符合。
+          */}
+        <Form
+          form={form}
+          layout="vertical"
+          preserve={false}
+          initialValues={
+            editing ? (toFormValues ? toFormValues(editing) : editing) : {}
+          }
+        >
           {formFields.map((f) => (
             <Form.Item key={f.name} name={f.name} label={f.label}>
               {f.control}
