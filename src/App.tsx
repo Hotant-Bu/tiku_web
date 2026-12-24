@@ -11,6 +11,8 @@ import QuestionPage from "./pages/QuestionPage";
 import PaperPage from "./pages/PaperPage";
 import PaperQuestionRelPage from "./pages/PaperQuestionRelPage";
 import PaperRegionRelPage from "./pages/PaperRegionRelPage";
+import PaperTagPage from "./pages/PaperTagPage";
+import QuestionTagPage from "./pages/QuestionTagPage";
 
 const { Sider, Header, Content } = Layout;
 
@@ -27,6 +29,8 @@ const menuItems = [
     key: "/paper-regions",
     label: <Link to="/paper-regions">试卷-地区关联</Link>,
   },
+  { key: "/paper-tags", label: <Link to="/paper-tags">试卷标签</Link> },
+  { key: "/question-tags", label: <Link to="/question-tags">题目标签</Link> },
 ];
 
 function Shell() {
@@ -66,6 +70,8 @@ function Shell() {
             <Route path="/papers" element={<PaperPage />} />
             <Route path="/paper-questions" element={<PaperQuestionRelPage />} />
             <Route path="/paper-regions" element={<PaperRegionRelPage />} />
+            <Route path="/paper-tags" element={<PaperTagPage />} />
+            <Route path="/question-tags" element={<QuestionTagPage />} />
           </Routes>
         </Content>
       </Layout>

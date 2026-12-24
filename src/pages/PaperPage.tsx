@@ -101,6 +101,7 @@ export default function PaperPage() {
                   #{q.id} {[q.one_module, q.two_module, q.three_module, q.four_module, q.five_module]
                     .filter(Boolean)
                     .join(" / ") || "(无标签)"}
+                  {q.module_code ? ` [${q.module_code}]` : ""}
                 </List.Item>
               )}
             />

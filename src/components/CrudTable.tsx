@@ -53,6 +53,10 @@ export interface CrudTableProps<T extends { id: number }> {
   toFormValues?: (row: T) => Record<string, unknown>;
   /** 额外的搜索区右侧内容（如"试卷详情"按钮等） */
   toolbarExtra?: ReactNode;
+  /** 数据变更（新增/编辑/删除成功）后的回调，用于刷新页面级的辅助数据（如下拉选项） */
+  onChanged?: () => void;
+  /** 提交前对表单值做归一化处理（如把 undefined 转为 0），返回处理后的提交体 */
+  normalizeSubmit?: (values: Record<string, unknown>) => Record<string, unknown>;
 }
 
 export default function CrudTable<T extends { id: number }>({
@@ -65,6 +69,8 @@ export default function CrudTable<T extends { id: number }>({
   removeItem,
   toFormValues,
   toolbarExtra,
+  onChanged,
+  normalizeSubmit,
 }: CrudTableProps<T>) {
   const [form] = Form.useForm(); // antd 表单实例：取值/赋值/校验
   const [data, setData] = useState<T[]>([]);
@@ -115,7 +121,8 @@ export default function CrudTable<T extends { id: number }>({
 
   // 提交表单：validateFields 触发 antd 校验规则，通过后得到字段值对象
   const handleSubmit = async () => {
-    const values = await form.validateFields();
+    const raw = await form.validateFields();
+    const values = normalizeSubmit ? normalizeSubmit(raw) : raw;
     setSaving(true);
     try {
       if (editing) {
@@ -127,6 +134,7 @@ export default function CrudTable<T extends { id: number }>({
       }
       setModalOpen(false);
       load();
+      onChanged?.();
     } finally {
       setSaving(false);
     }
@@ -136,6 +144,7 @@ export default function CrudTable<T extends { id: number }>({
     await removeItem(id);
     message.success("删除成功");
     load();
+    onChanged?.();
   };
 
   // 在传入列的基础上追加统一的"操作"列

@@ -25,7 +25,7 @@ export default function PaperQuestionRelPage() {
   // 试题下拉显示格式：#id 一级/二级/三级模块
   const questionOptions = questions.map((q) => ({
     value: q.id,
-    label: `#${q.id} ${[q.one_module, q.two_module, q.three_module].filter(Boolean).join("/")}`,
+    label: `#${q.id} ${[q.one_module, q.two_module, q.three_module].filter(Boolean).join("/")}${q.module_code ? ` [${q.module_code}]` : ""}`,
   }));
 
   return (

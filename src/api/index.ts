@@ -77,3 +77,26 @@ export const paperRegionApi = {
     http.put<unknown, PaperRegionRel>(`/paper-regions/${id}`, d),
   remove: (id: number) => http.delete<unknown, void>(`/paper-regions/${id}`),
 };
+
+// ===== 试卷标签 =====
+export const paperTagApi = {
+  list: (p: ListParams) =>
+    http.get<unknown, PageResult<PaperTag>>("/paper-tags", { params: p }),
+  all: () => http.get<unknown, PaperTag[]>("/paper-tags/all"),
+  create: (d: Partial<PaperTag>) => http.post<unknown, PaperTag>("/paper-tags", d),
+  update: (id: number, d: Partial<PaperTag>) =>
+    http.put<unknown, PaperTag>(`/paper-tags/${id}`, d),
+  remove: (id: number) => http.delete<unknown, void>(`/paper-tags/${id}`),
+};
+
+// ===== 题目标签 =====
+export const questionTagApi = {
+  list: (p: ListParams) =>
+    http.get<unknown, PageResult<QuestionTag>>("/question-tags", { params: p }),
+  all: () => http.get<unknown, QuestionTag[]>("/question-tags/all"),
+  create: (d: Partial<QuestionTag>) =>
+    http.post<unknown, QuestionTag>("/question-tags", d),
+  update: (id: number, d: Partial<QuestionTag>) =>
+    http.put<unknown, QuestionTag>(`/question-tags/${id}`, d),
+  remove: (id: number) => http.delete<unknown, void>(`/question-tags/${id}`),
+};

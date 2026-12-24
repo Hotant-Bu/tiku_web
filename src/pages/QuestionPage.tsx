@@ -19,6 +19,7 @@ export default function QuestionPage() {
         { title: "三级模块(知识点)", dataIndex: "three_module" },
         { title: "四层(考法)", dataIndex: "four_module" },
         { title: "五层(更细做法)", dataIndex: "five_module" },
+        { title: "模块代码", dataIndex: "module_code" },
       ]}
       formFields={[
         { name: "one_module", label: "一级模块", control: <Input /> },
@@ -26,6 +27,7 @@ export default function QuestionPage() {
         { name: "three_module", label: "三级模块(知识点)", control: <Input /> },
         { name: "four_module", label: "四层(考法)", control: <Input /> },
         { name: "five_module", label: "五层(更细做法)", control: <Input /> },
+        { name: "module_code", label: "模块代码", control: <Input /> },
       ]}
     />
   );

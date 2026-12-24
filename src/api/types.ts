@@ -18,6 +18,7 @@ export interface Question {
   three_module: string | null;
   four_module: string | null;
   five_module: string | null;
+  module_code: string | null;
 }
 
 /** 试卷 */
@@ -42,6 +43,19 @@ export interface PaperQuestionRel {
   id: number;
   paper_id: number | null;
   question_id: number | null;
+}
+
+/** 试卷标签 */
+export interface PaperTag {
+  id: number;
+  tag_name: string | null;
+}
+
+/** 题目标签（树形层级：parent_tag_id=0 表示顶级） */
+export interface QuestionTag {
+  id: number;
+  tag_name: string | null;
+  parent_tag_id: number;
 }
 
 /** 试卷-地区关联 */
