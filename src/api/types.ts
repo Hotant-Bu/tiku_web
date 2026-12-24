@@ -23,7 +23,6 @@ export interface Question {
 /** 试卷 */
 export interface Paper {
   id: number;
-  region_id: number | null;
   school_phase: string | null;
   grade: string | null;
   school_year_start: number | null;

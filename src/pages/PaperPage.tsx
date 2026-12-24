@@ -27,7 +27,6 @@ export default function PaperPage() {
         removeItem={paperApi.remove}
         columns={[
           { title: "ID", dataIndex: "id", width: 70 },
-          { title: "地区ID", dataIndex: "region_id", width: 80 },
           { title: "学段", dataIndex: "school_phase" },
           { title: "年级", dataIndex: "grade" },
           { title: "学年开始", dataIndex: "school_year_start" },
@@ -46,7 +45,6 @@ export default function PaperPage() {
           },
         ]}
         formFields={[
-          { name: "region_id", label: "地区ID", control: <InputNumber style={{ width: "100%" }} /> },
           {
             name: "school_phase",
             label: "学段",
@@ -91,7 +89,6 @@ export default function PaperPage() {
               </Descriptions.Item>
               <Descriptions.Item label="学期">{detail.school_term ?? "-"}</Descriptions.Item>
               <Descriptions.Item label="科目">{detail.subject ?? "-"}</Descriptions.Item>
-              <Descriptions.Item label="地区ID">{detail.region_id ?? "-"}</Descriptions.Item>
             </Descriptions>
 
             <h4 style={{ marginTop: 24 }}>关联试题（{detail.questions.length}）</h4>
